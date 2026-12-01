@@ -48,10 +48,10 @@ source-exclude = ["**/__pycache__", "**/*.pyc"]
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
-    "ruff==0.17.2",
-    "mypy==2.4.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
     "pyright==1.1.414",
-    "ty==0.0.94",  # keep in sync with the ty-pre-commit rev
+    "ty==0.0.109",  # keep in sync with the ty-pre-commit rev
     "pre-commit>=4.7.0",
     "pytest-cov>=7.1.0",  # 6.3: markdown reports (CI job summary)
     "pydantic-settings>=2.16.1",
