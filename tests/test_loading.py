@@ -193,6 +193,7 @@ def test_private_key_as_public() -> None:
             PublicKey.load(value)
 
 
+@pytest.mark.filterwarnings("ignore:DSA:cryptography.utils.CryptographyDeprecationWarning")
 def test_unsupported_kinds_of_keys() -> None:
     key = dsa.generate_private_key(key_size=1024)
     pem = key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption())
