@@ -58,6 +58,8 @@ from cryptography.hazmat.primitives.serialization import (
     NoEncryption,
     PrivateFormat,
     PublicFormat,
+    SSHPrivateKeyTypes,
+    SSHPublicKeyTypes,
     load_der_private_key,
     load_der_public_key,
     load_pem_private_key,
@@ -135,7 +137,7 @@ def _load_private(data: str | bytes) -> SupportedPrivateKey:
         raise ValueError("expected a private key, got a public key")
     if not text.startswith(b"-----BEGIN "):
         raise ValueError("expected a PEM encoded private key, starting with '-----BEGIN '")
-    key: PrivateKeyTypes
+    key: PrivateKeyTypes | SSHPrivateKeyTypes
     try:
         if text.startswith(b"-----BEGIN OPENSSH PRIVATE KEY-----"):
             key = load_ssh_private_key(text, password=None)
@@ -161,7 +163,7 @@ def _load_public(data: str | bytes) -> SupportedPublicKey:
             "expected a PEM encoded public key, starting with '-----BEGIN ', or an OpenSSH public "
             "key line"
         )
-    key: PublicKeyTypes
+    key: PublicKeyTypes | SSHPublicKeyTypes
     try:
         key = load_ssh_public_key(text) if is_ssh else load_pem_public_key(text)
     except (ValueError, UnsupportedAlgorithm) as exc:
